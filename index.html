@@ -55,7 +55,7 @@
 
     <!-- SHEET 0: Cover (front, full spread) / About Me (back, left page) -->
     <div class="sheet" data-sheet="0">
-      <div class="page front cover-face">
+      <div class="page front cover-face" id="page-cover">
         <canvas id="bg-canvas"></canvas>
         <div class="cover-content">
           <p class="hello">Hello, I'm</p>
@@ -79,7 +79,7 @@
 
         <button class="corner-btn" data-next aria-label="Open book"><i class='bx bx-chevron-right'></i></button>
       </div>
-      <div class="page back">
+      <div class="page back" id="page-about">
         <span class="chapter-label">Chapter 01</span>
         <h2>About <span>Me</span></h2>
         <p class="bio-text">Driven Data Analyst with a strong foundation in ICT and a passion for leveraging data to solve real-world problems. Experienced in machine learning, IoT and software development, with proficiency in C#, Python, Java, JavaScript and HTML, as well as Unity and Unreal Engine.</p>
@@ -92,7 +92,7 @@
 
     <!-- SHEET 1: Education (front, right page) / Experience (back, left page) -->
     <div class="sheet" data-sheet="1">
-      <div class="page front">
+      <div class="page front" id="page-education">
         <span class="chapter-label">Chapter 02</span>
         <h2>My <span>Education</span></h2>
         <div class="timeline">
@@ -121,7 +121,7 @@
         <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
         <span class="page-num">02</span>
       </div>
-      <div class="page back">
+      <div class="page back" id="page-experience">
         <span class="chapter-label">Chapter 03</span>
         <h2>My <span>Experience</span></h2>
         <div class="timeline">
@@ -139,7 +139,7 @@
 
     <!-- SHEET 2: Services (front, right page) / Certifications (back, left page) -->
     <div class="sheet" data-sheet="2">
-      <div class="page front">
+      <div class="page front" id="page-services">
         <span class="chapter-label">Chapter 04</span>
         <h2>What I <span>Do</span></h2>
         <div class="services-grid">
@@ -151,7 +151,7 @@
         <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
         <span class="page-num">04</span>
       </div>
-      <div class="page back">
+      <div class="page back" id="page-certifications">
         <span class="chapter-label">Chapter 05</span>
         <h2>My <span>Certifications</span></h2>
         <p class="chapter-intro">SAP-verified credentials earned through hands-on learning and the SAP Young Professionals Program. Tap any card to view it.</p>
@@ -188,7 +188,7 @@
 
     <!-- SHEET 3: Skills (front, right page) / Portfolio (back, left page) -->
     <div class="sheet" data-sheet="3">
-      <div class="page front">
+      <div class="page front" id="page-skills">
         <span class="chapter-label">Chapter 06</span>
         <h2>My <span>Skills</span></h2>
         <div class="skill-group">
@@ -206,7 +206,7 @@
         <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
         <span class="page-num">06</span>
       </div>
-      <div class="page back">
+      <div class="page back" id="page-portfolio">
         <span class="chapter-label">Chapter 07</span>
         <h2>My <span>Portfolio</span></h2>
         <div class="filter-buttons">
@@ -249,7 +249,7 @@
 
     <!-- SHEET 4: Contact (front, right page) / Closing (back, left page) -->
     <div class="sheet" data-sheet="4">
-      <div class="page front">
+      <div class="page front" id="page-contact">
         <span class="chapter-label">Chapter 08</span>
         <h2>Contact <span>Me</span></h2>
         <div class="contact-item"><i class='bx bx-envelope'></i><div><h4>Email</h4><p>eyethuncwane@gmail.com</p></div></div>
@@ -264,7 +264,7 @@
         <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
         <span class="page-num">08</span>
       </div>
-      <div class="page back">
+      <div class="page back" id="page-closing">
         <span class="chapter-label">Epilogue</span>
         <div class="closing">
           <i class='bx bx-book-open'></i>

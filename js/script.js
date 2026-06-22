@@ -91,15 +91,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyState();
 
+  // Below 760px the book becomes one scrolling column (see the matching CSS
+  // breakpoint) - there's no spread left to flip, so "going to a chapter"
+  // means scrolling to it instead. Same chapter numbers, different motion.
+  const isMobileLayout = () => window.matchMedia('(max-width:760px)').matches;
+  const chapterTargets = {
+    0: 'page-cover',
+    1: 'page-about',
+    2: 'page-services',
+    3: 'page-certifications',
+    4: 'page-contact',
+  };
+  function goToChapter(target) {
+    if (isMobileLayout()) {
+      const el = document.getElementById(chapterTargets[target]);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      goToState(target);
+    }
+  }
+
   // Three equivalent ways to turn pages: fixed prev/next buttons, the top
   // nav dots (jump straight to a chapter), and the corner-btn on each page.
   prevBtn.addEventListener('click', () => goToState(state - 1));
   nextBtn.addEventListener('click', () => goToState(state + 1));
-  dots.forEach((dot) => dot.addEventListener('click', () => goToState(+dot.dataset.state)));
+  dots.forEach((dot) => dot.addEventListener('click', () => goToChapter(+dot.dataset.state)));
   document.querySelectorAll('[data-goto]').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
-      goToState(+el.dataset.goto);
+      goToChapter(+el.dataset.goto);
     });
   });
   document.querySelectorAll('[data-next]').forEach((el) => el.addEventListener('click', () => goToState(state + 1)));
