@@ -404,64 +404,47 @@ button{cursor:pointer;font-family:inherit;border:none;background:none;color:inhe
   .page{padding:54px 22px 30px;font-size:.92rem;}
 }
 
-/* Below ~760px the side-by-side spread no longer has room to breathe - two
-   half-width pages squeeze every paragraph into single-word-wide lines. So
-   on phones we drop the 3D flip metaphor entirely and lay every chapter out
-   as one full-width page stacked in a normal scrolling column; the page-dots
-   (in the slide-in mobile menu) and Open Book/Back to Cover buttons scroll to
-   the relevant chapter instead of flipping (see the isMobile branch in
-   js/script.js). */
+/* Below ~760px there's no room for a two-page spread (each half becomes too
+   narrow to read), but the book metaphor itself is the point - so instead of
+   dropping it for a plain scroll, every individual face (cover, about,
+   education, ... closing - the same 10 ids used by the chapterOrder list in
+   js/script.js) becomes its own full-width "page" that flips on top of the
+   next one, one at a time, left-to-right, exactly like turning a single page
+   of a book rather than revealing a two-page spread. JS drives this with its
+   own mobileIndex/applyMobileFlip(), parallel to the desktop state/applyState(). */
 @media (max-width:760px){
-  body{overflow-y:auto;}
+  .book-stage{padding:0;perspective:1800px;}
 
-  .book-stage{
-    height:auto;min-height:100vh;
-    align-items:flex-start;
-    padding:88px 0 110px;
-    perspective:none;
-  }
-
-  .book{
-    display:flex;flex-direction:column;
-    width:92vw;height:auto;
-    box-shadow:none;border-radius:0;
-  }
-  .book::before,.book::after{display:none;}
+  .book{width:92vw;height:min(640px,74vh);overflow:hidden;}
+  .book::before,.book::after{display:none;} /* center-fold spine only makes sense for a two-page spread */
 
   .sheet{
-    position:relative;top:auto;left:auto;width:100%;height:auto;
+    position:absolute;inset:0;width:100%;height:100%;
     transform:none !important;transition:none;
   }
 
-  .page-base{
-    position:relative;top:auto;left:auto;width:100%;height:auto;
-    order:10;padding:30px 0;
-  }
+  .page-base{display:none;} /* decorative end-paper; skip it in single-page flip mode */
 
   .page{
-    position:relative;inset:auto;width:100%;height:auto;
-    overflow-y:visible;backface-visibility:visible;
-    transform:none !important;
-    border-radius:14px;margin-bottom:18px;
-    box-shadow:0 14px 34px -16px rgba(0,0,0,.35);
-    padding:46px 20px;font-size:.92rem;
+    position:absolute;inset:0;width:100%;height:100%;
+    transform-origin:left center;transform:rotateY(0deg);
+    transition:transform var(--flip-duration) cubic-bezier(.45,.05,.55,.95);
+    backface-visibility:hidden;
+    border-radius:14px;box-shadow:none;
+    padding:50px 20px 40px;font-size:.92rem;
   }
+  .page.front,.page.back{border-radius:14px;box-shadow:none;}
+  .page.back{transform:rotateY(0deg);} /* cancel the desktop two-up counter-rotation */
+  .page.mobile-flipped{transform:rotateY(-180deg);}
 
   .cover-face{
-    position:relative;left:auto;width:100%;height:auto;min-height:auto;
-    flex-direction:column;align-items:center;text-align:center;
-    gap:26px;padding:50px 22px 42px;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    gap:20px;padding:46px 22px 36px;overflow-y:auto;
   }
   .cover-content{max-width:100%;}
   .home-buttons,.socials{justify-content:center;}
   .cover-photo{display:block;}
-  .profile-photo{width:160px;height:160px;}
-
-  /* corner-btn/page-num/fixed prev-next belong to the flip metaphor; on a
-     single scrolling column, scrolling itself is the navigation. */
-  .corner-btn{display:none;}
-  .page-num{display:none;}
-  .page-nav-btns{display:none;}
+  .profile-photo{width:140px;height:140px;}
 }
 
 @media (max-width:650px){

@@ -91,10 +91,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyState();
 
-  // Below 760px the book becomes one scrolling column (see the matching CSS
-  // breakpoint) - there's no spread left to flip, so "going to a chapter"
-  // means scrolling to it instead. Same chapter numbers, different motion.
+  /* =========================================================================
+     Mobile single-page flip
+     -------------------------------------------------------------------------
+     Below 760px a two-page spread has no room to breathe, but the user still
+     wants an actual page-turning book - just one full-width face at a time
+     instead of a left+right spread. chapterOrder flattens every face (cover,
+     about, education, ... closing) into the order they'd be read in; mobileIndex
+     is "how many of those faces have been flipped past", mirroring desktop's
+     state/applyState but at single-page granularity. The matching CSS
+     (@media max-width:760px) makes every .page an absolutely-positioned,
+     full-bleed card so this stacking/rotation actually reads as one page at
+     a time rather than a spread. */
   const isMobileLayout = () => window.matchMedia('(max-width:760px)').matches;
+  const chapterOrder = [
+    'page-cover', 'page-about', 'page-education', 'page-experience',
+    'page-services', 'page-certifications', 'page-skills', 'page-portfolio',
+    'page-contact', 'page-closing',
+  ];
   const chapterTargets = {
     0: 'page-cover',
     1: 'page-about',
@@ -102,10 +116,38 @@ document.addEventListener('DOMContentLoaded', () => {
     3: 'page-certifications',
     4: 'page-contact',
   };
+  let mobileIndex = 0;
+
+  function applyMobileFlip() {
+    const n = chapterOrder.length;
+    chapterOrder.forEach((id, k) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const flipped = k < mobileIndex;
+      el.classList.toggle('mobile-flipped', flipped);
+      el.style.zIndex = flipped ? String(n + k) : String(n - k);
+    });
+    let activeDot = null, activeIdx = -1;
+    dots.forEach((dot) => {
+      const idx = chapterOrder.indexOf(chapterTargets[dot.dataset.state]);
+      if (idx !== -1 && idx <= mobileIndex && idx > activeIdx) { activeIdx = idx; activeDot = dot; }
+    });
+    dots.forEach((dot) => dot.classList.toggle('active', dot === activeDot));
+  }
+  applyMobileFlip();
+
+  function goToMobileIndex(idx) {
+    idx = Math.max(0, Math.min(chapterOrder.length - 1, idx));
+    if (idx === mobileIndex) return;
+    mobileIndex = idx;
+    playFlipSound();
+    applyMobileFlip();
+  }
+  function advanceMobile(direction) { goToMobileIndex(mobileIndex + direction); }
+
   function goToChapter(target) {
     if (isMobileLayout()) {
-      const el = document.getElementById(chapterTargets[target]);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      goToMobileIndex(chapterOrder.indexOf(chapterTargets[target]));
     } else {
       goToState(target);
     }
@@ -113,8 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Three equivalent ways to turn pages: fixed prev/next buttons, the top
   // nav dots (jump straight to a chapter), and the corner-btn on each page.
-  prevBtn.addEventListener('click', () => goToState(state - 1));
-  nextBtn.addEventListener('click', () => goToState(state + 1));
+  // Each branches between the desktop spread-flip and the mobile single-page
+  // flip depending on viewport.
+  prevBtn.addEventListener('click', () => (isMobileLayout() ? advanceMobile(-1) : goToState(state - 1)));
+  nextBtn.addEventListener('click', () => (isMobileLayout() ? advanceMobile(1) : goToState(state + 1)));
   dots.forEach((dot) => dot.addEventListener('click', () => goToChapter(+dot.dataset.state)));
   document.querySelectorAll('[data-goto]').forEach((el) => {
     el.addEventListener('click', (e) => {
@@ -122,39 +166,14 @@ document.addEventListener('DOMContentLoaded', () => {
       goToChapter(+el.dataset.goto);
     });
   });
-  document.querySelectorAll('[data-next]').forEach((el) => el.addEventListener('click', () => goToState(state + 1)));
-  document.querySelectorAll('[data-prev]').forEach((el) => el.addEventListener('click', () => goToState(state - 1)));
+  document.querySelectorAll('[data-next]').forEach((el) => el.addEventListener('click', () => (isMobileLayout() ? advanceMobile(1) : goToState(state + 1))));
+  document.querySelectorAll('[data-prev]').forEach((el) => el.addEventListener('click', () => (isMobileLayout() ? advanceMobile(-1) : goToState(state - 1))));
 
-  /* Swipe navigation (mobile only): swipe left = next chapter, swipe right =
-     previous chapter, mirroring the page-turn feel of the desktop book on a
-     touch screen's single scrolling column. Only fires on a clearly
-     horizontal swipe (so normal vertical scrolling is untouched), and is
-     ignored when it starts on a form control or while a modal is open. */
-  const chapterOrder = [
-    'page-cover', 'page-about', 'page-education', 'page-experience',
-    'page-services', 'page-certifications', 'page-skills', 'page-portfolio',
-    'page-contact', 'page-closing',
-  ];
-
-  function currentChapterIndex() {
-    let closest = 0;
-    let closestDist = Infinity;
-    chapterOrder.forEach((id, i) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const dist = Math.abs(el.getBoundingClientRect().top);
-      if (dist < closestDist) { closestDist = dist; closest = i; }
-    });
-    return closest;
-  }
-
-  function swipeToChapter(direction) {
-    const idx = currentChapterIndex();
-    const targetIdx = Math.max(0, Math.min(chapterOrder.length - 1, idx + direction));
-    const el = document.getElementById(chapterOrder[targetIdx]);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
+  /* Swipe navigation (mobile only): swipe left = flip to next page, swipe
+     right = flip to previous page. Only fires on a clearly horizontal swipe
+     (so vertical scrolling inside a tall page, e.g. the certifications list,
+     is untouched), and is ignored when it starts on a form control or while
+     a modal is open. */
   let touchStartX = 0, touchStartY = 0, touchActive = false;
   document.addEventListener('touchstart', (e) => {
     if (!isMobileLayout() || document.querySelector('.cert-modal.open')) { touchActive = false; return; }
@@ -174,9 +193,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const dx = t.clientX - touchStartX;
     const dy = t.clientY - touchStartY;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      swipeToChapter(dx < 0 ? 1 : -1);
+      advanceMobile(dx < 0 ? 1 : -1);
     }
   }, { passive: true });
+
+  // Keep mobile/desktop flip state in sync when the viewport crosses the
+  // 760px breakpoint (e.g. rotating a tablet, or resizing a browser window).
+  window.addEventListener('resize', () => {
+    if (isMobileLayout()) applyMobileFlip();
+    else applyState();
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') goToState(state + 1);
