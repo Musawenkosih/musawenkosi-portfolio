@@ -125,6 +125,59 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-next]').forEach((el) => el.addEventListener('click', () => goToState(state + 1)));
   document.querySelectorAll('[data-prev]').forEach((el) => el.addEventListener('click', () => goToState(state - 1)));
 
+  /* Swipe navigation (mobile only): swipe left = next chapter, swipe right =
+     previous chapter, mirroring the page-turn feel of the desktop book on a
+     touch screen's single scrolling column. Only fires on a clearly
+     horizontal swipe (so normal vertical scrolling is untouched), and is
+     ignored when it starts on a form control or while a modal is open. */
+  const chapterOrder = [
+    'page-cover', 'page-about', 'page-education', 'page-experience',
+    'page-services', 'page-certifications', 'page-skills', 'page-portfolio',
+    'page-contact', 'page-closing',
+  ];
+
+  function currentChapterIndex() {
+    let closest = 0;
+    let closestDist = Infinity;
+    chapterOrder.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const dist = Math.abs(el.getBoundingClientRect().top);
+      if (dist < closestDist) { closestDist = dist; closest = i; }
+    });
+    return closest;
+  }
+
+  function swipeToChapter(direction) {
+    const idx = currentChapterIndex();
+    const targetIdx = Math.max(0, Math.min(chapterOrder.length - 1, idx + direction));
+    const el = document.getElementById(chapterOrder[targetIdx]);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  let touchStartX = 0, touchStartY = 0, touchActive = false;
+  document.addEventListener('touchstart', (e) => {
+    if (!isMobileLayout() || document.querySelector('.cert-modal.open')) { touchActive = false; return; }
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON'
+        || e.target.closest('.cert-item, .video-item, .contact-form')) { touchActive = false; return; }
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    touchActive = true;
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (!touchActive) return;
+    touchActive = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      swipeToChapter(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') goToState(state + 1);
     if (e.key === 'ArrowLeft') goToState(state - 1);
