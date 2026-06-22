@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musawenkosi Ncwane | Portfolio</title>
+<meta name="description" content="Personal portfolio of Musawenkosi E Ncwane — Data Analyst and ICT graduate specializing in machine learning, IoT and game development, presented as an interactive 3D book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Loading splash, hidden by js/script.js once the page has loaded -->
+<div id="preloader">
+  <div class="loader-3d">
+    <div class="cube">
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face left"></div>
+      <div class="face right"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fixed top bar: logo + jump-to-chapter nav (jumps to key states; the book has 6 states 0-5) -->
+<header class="header">
+  <a href="#" class="logo">M.E.<span>N</span></a>
+  <nav class="page-dots" id="pageDots">
+    <button class="dot active" data-state="0"><i class='bx bx-book-bookmark'></i><span>Cover</span></button>
+    <button class="dot" data-state="1"><i class='bx bx-user'></i><span>About</span></button>
+    <button class="dot" data-state="2"><i class='bx bx-briefcase-alt'></i><span>Services</span></button>
+    <button class="dot" data-state="3"><i class='bx bx-certification'></i><span>Certifications</span></button>
+    <button class="dot" data-state="4"><i class='bx bx-envelope'></i><span>Contact</span></button>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- The open book: a stack of "sheets", each with a front/back face, flipped over the
+     center spine by js/script.js. See README.md for how the page/chapter model works. -->
+<main class="book-stage">
+  <div class="book" id="book">
+
+    <!-- Static right-most page (the book's inside back cover): only revealed once every
+         sheet has been flipped. The actual closing message lives on sheet 4's back face;
+         this is just a quiet "blank end-paper" so the right side isn't empty. -->
+    <div class="page page-base">
+      <span class="logo-mark">M.E.<span>N</span></span>
+    </div>
+
+    <!-- SHEET 0: Cover (front, full spread) / About Me (back, left page) -->
+    <div class="sheet" data-sheet="0">
+      <div class="page front cover-face">
+        <canvas id="bg-canvas"></canvas>
+        <div class="cover-content">
+          <p class="hello">Hello, I'm</p>
+          <h1>Musawenkosi E Ncwane</h1>
+          <h2>I am skilled in <span class="typed-text" id="typedText"></span><span class="cursor-blink">|</span></h2>
+          <p class="desc">Data Analyst &amp; ICT graduate blending machine learning, IoT and game development to solve real-world problems.</p>
+          <div class="home-buttons">
+            <button class="btn btn-filled" data-goto="1">Open Book <i class='bx bx-chevron-right'></i></button>
+            <a href="assets/Musawenkosi_Ncwane_Resume.pdf" download class="btn btn-outline">Download CV <i class='bx bx-download'></i></a>
+          </div>
+          <div class="socials">
+            <a href="https://linkedin.com/in/musawenkosincwane" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="mailto:eyethuncwane@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
+            <a href="tel:0643316600" aria-label="Phone"><i class='bx bx-phone'></i></a>
+          </div>
+        </div>
+
+        <div class="cover-photo">
+          <img src="assets/profile-photo.jpg" alt="Musawenkosi E Ncwane" class="profile-photo">
+        </div>
+
+        <button class="corner-btn" data-next aria-label="Open book"><i class='bx bx-chevron-right'></i></button>
+      </div>
+      <div class="page back">
+        <span class="chapter-label">Chapter 01</span>
+        <h2>About <span>Me</span></h2>
+        <p class="bio-text">Driven Data Analyst with a strong foundation in ICT and a passion for leveraging data to solve real-world problems. Experienced in machine learning, IoT and software development, with proficiency in C#, Python, Java, JavaScript and HTML, as well as Unity and Unreal Engine.</p>
+        <p class="bio-text">Represented my institution at the BRICS Vocational Skills China International Finals Competition and completed the SAP Young Professionals Program, gaining valuable international exposure and strengthening my professional and communication skills.</p>
+        <a href="assets/Musawenkosi_Ncwane_Resume.pdf" download class="btn btn-filled">Download CV <i class='bx bx-download'></i></a>
+        <button class="corner-btn" data-prev aria-label="Previous page"><i class='bx bx-chevron-left'></i></button>
+        <span class="page-num">01</span>
+      </div>
+    </div>
+
+    <!-- SHEET 1: Education (front, right page) / Experience (back, left page) -->
+    <div class="sheet" data-sheet="1">
+      <div class="page front">
+        <span class="chapter-label">Chapter 02</span>
+        <h2>My <span>Education</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-date">Diploma</span>
+            <h3>ICT in Business Analysis</h3>
+            <h4>Durban University of Technology — Durban, South Africa</h4>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Advanced Diploma</span>
+            <h3>Information &amp; Communications Technology</h3>
+            <h4>Durban University of Technology — Durban, South Africa</h4>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Honours</span>
+            <h3>Bachelor of Information &amp; Communications Technology</h3>
+            <h4>Durban University of Technology — Durban, South Africa</h4>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-date">Jan 2026 — Mar 2026 · Remote</span>
+            <h3>Young Professionals Program (YPP)</h3>
+            <h4>SAP</h4>
+            <p>Completed an intensive remote program with SAP, gaining international exposure and strengthening professional and communication skills.</p>
+          </div>
+        </div>
+        <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
+        <span class="page-num">02</span>
+      </div>
+      <div class="page back">
+        <span class="chapter-label">Chapter 03</span>
+        <h2>My <span>Experience</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-date">International Finals</span>
+            <h3>BRICS Vocational Skills Competition</h3>
+            <h4>China International Finals</h4>
+            <p>Represented Durban University of Technology at the BRICS Vocational Skills China International Finals Competition.</p>
+          </div>
+        </div>
+        <button class="corner-btn" data-prev aria-label="Previous page"><i class='bx bx-chevron-left'></i></button>
+        <span class="page-num">03</span>
+      </div>
+    </div>
+
+    <!-- SHEET 2: Services (front, right page) / Certifications (back, left page) -->
+    <div class="sheet" data-sheet="2">
+      <div class="page front">
+        <span class="chapter-label">Chapter 04</span>
+        <h2>What I <span>Do</span></h2>
+        <div class="services-grid">
+          <div class="service-box"><i class='bx bx-line-chart'></i><h3>Data Analysis</h3><p>Turning raw data into actionable business insights using statistical and analytical methods.</p></div>
+          <div class="service-box"><i class='bx bx-chip'></i><h3>Machine Learning</h3><p>Building predictive models for real-world problems, from agriculture to IoT.</p></div>
+          <div class="service-box"><i class='bx bx-joystick'></i><h3>Game Development</h3><p>Creating interactive 2D/3D experiences with Unity and Unreal Engine.</p></div>
+          <div class="service-box"><i class='bx bx-briefcase-alt-2'></i><h3>Business Analysis</h3><p>Bridging business needs and technology through analysis and SAP solutions.</p></div>
+        </div>
+        <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
+        <span class="page-num">04</span>
+      </div>
+      <div class="page back">
+        <span class="chapter-label">Chapter 05</span>
+        <h2>My <span>Certifications</span></h2>
+        <p class="chapter-intro">SAP-verified credentials earned through hands-on learning and the SAP Young Professionals Program. Tap any card to view it.</p>
+        <ul class="cert-list cert-list-lg">
+          <li class="cert-item" tabindex="0" role="button"
+              data-title="SAP Certified — Implementation Consultant: End-to-End Business Processes for SAP Business Suite"
+              data-img="assets/certs/preview/sap-business-suite.png"
+              data-about="This certification exam verifies that the candidate has the core knowledge about SAP end-to-end business processes and their integration. It is recommended as an entry-level qualification to allow consultants and application users to get acquainted with SAP end-to-end business process fundamentals.">
+            <span class="cert-badge"><i class='bx bx-certification'></i></span>
+            <div class="cert-text"><h4>Implementation Consultant</h4><p>End-to-End Business Processes for SAP Business Suite (C_IEE2E_2601)</p></div>
+            <span class="cert-cta">View <i class='bx bx-chevron-right'></i></span>
+          </li>
+          <li class="cert-item" tabindex="0" role="button"
+              data-title="SAP Certified — SAP Generative AI Developer"
+              data-img="assets/certs/preview/sap-generative-ai.png"
+              data-about="This certification verifies that you understand SAP's Business AI capabilities and have the skills to extend SAP BTP applications, while leveraging leading Large Language Models (LLMs), using SAP AI Core/SAP AI Launchpad and SAP's generative AI hub.">
+            <span class="cert-badge"><i class='bx bx-certification'></i></span>
+            <div class="cert-text"><h4>SAP Generative AI Developer</h4><p>SAP Certified Associate (C_AIG)</p></div>
+            <span class="cert-cta">View <i class='bx bx-chevron-right'></i></span>
+          </li>
+          <li class="cert-item" tabindex="0" role="button"
+              data-title="SAP Certified — Implementation Consultant: SAP S/4HANA Cloud Public Edition"
+              data-img="assets/certs/preview/sap-s4hana-cloud.png"
+              data-about="This certification verifies that you possess the core skills required to explain and execute core implementation project tasks to deploy, adopt, and extend SAP S/4HANA Cloud Public Edition. This certification is designed for implementation project members to prove their overall understanding and in-depth skills to participate in their role as members of a SAP S/4HANA Cloud Public Edition implementation project.">
+            <span class="cert-badge"><i class='bx bx-certification'></i></span>
+            <div class="cert-text"><h4>Implementation Consultant</h4><p>SAP S/4HANA Cloud Public Edition, Business (C_S4CPB)</p></div>
+            <span class="cert-cta">View <i class='bx bx-chevron-right'></i></span>
+          </li>
+        </ul>
+        <button class="corner-btn" data-prev aria-label="Previous page"><i class='bx bx-chevron-left'></i></button>
+        <span class="page-num">05</span>
+      </div>
+    </div>
+
+    <!-- SHEET 3: Skills (front, right page) / Portfolio (back, left page) -->
+    <div class="sheet" data-sheet="3">
+      <div class="page front">
+        <span class="chapter-label">Chapter 06</span>
+        <h2>My <span>Skills</span></h2>
+        <div class="skill-group">
+          <h4>Programming Languages</h4>
+          <div class="tags"><span>C#</span><span>Python</span><span>Java</span><span>JavaScript</span><span>HTML</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Core Skills</h4>
+          <div class="tags">
+            <span>Data Analysis</span><span>Machine Learning</span><span>Business Analysis</span>
+            <span>Project Management</span><span>Data Migration</span><span>Generative AI</span>
+            <span>Financial Accounting</span><span>Management Accounting</span><span>Game Dev (Unity/Unreal)</span>
+          </div>
+        </div>
+        <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
+        <span class="page-num">06</span>
+      </div>
+      <div class="page back">
+        <span class="chapter-label">Chapter 07</span>
+        <h2>My <span>Portfolio</span></h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="research">Research</button>
+          <button class="filter-btn" data-filter="games">Games</button>
+        </div>
+        <div class="portfolio-grid">
+          <div class="portfolio-card tilt" data-category="research">
+            <div class="portfolio-thumb thumb-1"><i class='bx bx-leaf'></i></div>
+            <div class="portfolio-info">
+              <h3>AR Livestock Monitoring</h3>
+              <p>Prototype AR system in Unity using real-time sensor data to track animal health, behavior and location.</p>
+              <div class="tags"><span>Unity</span><span>AR</span><span>IoT</span></div>
+            </div>
+          </div>
+          <div class="portfolio-card tilt" data-category="research">
+            <div class="portfolio-thumb thumb-2"><i class='bx bx-trending-up'></i></div>
+            <div class="portfolio-info">
+              <h3>Potato Crop Quality Prediction</h3>
+              <p>Real-time IoT model predicting crop quality, trained on Kaggle datasets via Jupyter &amp; Colab.</p>
+              <div class="tags"><span>IoT</span><span>Machine Learning</span><span>Python</span></div>
+            </div>
+          </div>
+          <div class="portfolio-card tilt video-item" data-category="games" tabindex="0" role="button"
+               data-video="assets/videos/2d-side-scroller-demo.mp4" data-video-title="2D Side-Scroller Game — Gameplay Demo">
+            <div class="portfolio-thumb thumb-3"><i class='bx bx-joystick'></i></div>
+            <div class="portfolio-info">
+              <h3>2D Side-Scroller Game</h3>
+              <p>Unreal Engine 4 platformer with custom gameplay mechanics and level design.</p>
+              <div class="tags"><span>Unreal Engine 4</span><span>Blueprints</span></div>
+              <span class="cert-cta">Watch Demo <i class='bx bx-play-circle'></i></span>
+            </div>
+          </div>
+        </div>
+        <button class="corner-btn" data-prev aria-label="Previous page"><i class='bx bx-chevron-left'></i></button>
+        <span class="page-num">07</span>
+      </div>
+    </div>
+
+    <!-- SHEET 4: Contact (front, right page) / Closing (back, left page) -->
+    <div class="sheet" data-sheet="4">
+      <div class="page front">
+        <span class="chapter-label">Chapter 08</span>
+        <h2>Contact <span>Me</span></h2>
+        <div class="contact-item"><i class='bx bx-envelope'></i><div><h4>Email</h4><p>eyethuncwane@gmail.com</p></div></div>
+        <div class="contact-item"><i class='bx bxl-linkedin'></i><div><h4>LinkedIn</h4><p>linkedin.com/in/musawenkosincwane</p></div></div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <textarea rows="3" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn btn-filled">Send <i class='bx bx-paper-plane'></i></button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+        <button class="corner-btn" data-next aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
+        <span class="page-num">08</span>
+      </div>
+      <div class="page back">
+        <span class="chapter-label">Epilogue</span>
+        <div class="closing">
+          <i class='bx bx-book-open'></i>
+          <h3>The End <span>?</span></h3>
+          <p>Thanks for reading my story. Let's write the next chapter together.</p>
+          <div class="socials">
+            <a href="https://linkedin.com/in/musawenkosincwane" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="mailto:eyethuncwane@gmail.com" aria-label="Email"><i class='bx bx-envelope'></i></a>
+          </div>
+          <button class="btn btn-outline" data-goto="0">Back to Cover <i class='bx bx-undo'></i></button>
+        </div>
+        <button class="corner-btn" data-prev aria-label="Previous page"><i class='bx bx-chevron-left'></i></button>
+        <span class="page-num">09</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Fixed prev/next controls, an alternative to clicking the page corners -->
+<div class="page-nav-btns">
+  <button id="prevPage" aria-label="Previous page"><i class='bx bx-chevron-left'></i></button>
+  <button id="nextPage" aria-label="Next page"><i class='bx bx-chevron-right'></i></button>
+</div>
+
+<!-- Certificate viewer: a single modal reused for all 3 certs in the Certifications
+     page, populated from each .cert-item's data-* attributes by js/script.js.
+     Shows a rendered image of the certificate (not the source PDF) with the
+     browser's right-click menu disabled on it, so it's view-only - no native
+     PDF toolbar/download button, no obvious "save as" affordance. -->
+<div class="cert-modal" id="certModal">
+  <div class="cert-modal-panel">
+    <div class="cert-modal-header">
+      <h3 id="certModalTitle"></h3>
+      <button class="btn btn-outline" id="certModalBack"><i class='bx bx-chevron-left'></i> Back</button>
+    </div>
+    <p class="cert-modal-about" id="certModalAbout"></p>
+    <div class="cert-modal-frame">
+      <img id="certModalImg" src="" alt="Certificate preview" draggable="false">
+    </div>
+  </div>
+</div>
+
+<!-- Video viewer: opened from the "2D Side-Scroller Game" portfolio card.
+     controlsList="nodownload" hides the native download button, and right-click
+     is disabled on the player, so it's playable but not easily saved. -->
+<div class="cert-modal" id="videoModal">
+  <div class="cert-modal-panel">
+    <div class="cert-modal-header">
+      <h3 id="videoModalTitle"></h3>
+      <button class="btn btn-outline" id="videoModalBack"><i class='bx bx-chevron-left'></i> Back</button>
+    </div>
+    <div class="cert-modal-frame video-frame">
+      <video id="videoModalPlayer" controls controlsList="nodownload noremoteplayback" disablePictureInPicture playsinline></video>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/three-bg.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
